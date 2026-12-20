@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  color-scheme: light;
+  --background: #f5faf7;
+  --foreground: #14251f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: #06121a;
+  background: #7ce9e7;
+}
+
+.leaflet-container {
+  background: #eef5f1;
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #475569 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #047857 !important;
+}
+
+.leaflet-tooltip {
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 8px;
+  background: #fff;
+  color: #14251f;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #fff;
+  color: #14251f;
+}
+
+.leaflet-popup-content {
+  line-height: 1.65;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.scrollbar-thin {
+  scrollbar-color: #94a3b8 transparent;
+  scrollbar-width: thin;
+}
+
+@media print {
+  .qr-print {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
