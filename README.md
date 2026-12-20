@@ -36,10 +36,38 @@ The local demo does not simulate cross-device networking. For real-time cross-de
 
 ## Deploy to Vercel
 
-1. Import this repository into Vercel and keep the default Next.js build settings.
-2. For demo mode, deploy without environment variables.
-3. For Supabase mode, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the Vercel project’s Environment Variables.
-4. Deploy. Run the Supabase schema and seed scripts before using the live-data deployment.
+This is a standard Next.js app. Vercel detects the framework automatically; keep the default build settings and leave the Output Directory unset. A `vercel.json` file is not needed.
+
+### Deploy this folder with the Vercel CLI
+
+From the project root, run:
+
+```bash
+npx vercel
+```
+
+Sign in when prompted and link this folder to a new or existing Vercel project. For a production deployment, run:
+
+```bash
+npx vercel --prod
+```
+
+### Deploy through GitHub
+
+Push this branch to the renamed repository, then import `hemanth376376/charge-and-dine` from the Vercel dashboard:
+
+```bash
+git push -u origin HEAD
+```
+
+Keep the detected Next.js framework, project root, and build command defaults.
+
+### Environment variables
+
+- **Demo mode:** no environment variables are required. The demo stores orders in each customer's browser, so it does not sync between devices.
+- **Supabase mode:** add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the Vercel project’s Environment Variables for the environments you deploy, then redeploy. Run `supabase/schema.sql` and `supabase/seed.sql` in the Supabase project first.
+
+Only the Supabase anon/publishable key belongs in `NEXT_PUBLIC_*`; never add a service-role key. The included anonymous Supabase policies are for trying the demo flow only—secure the schema with authentication and least-privilege row-level security before using real customer data.
 
 ## Routes
 
